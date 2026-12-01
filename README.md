@@ -36,7 +36,7 @@ In the project's `renovate.json` file, extends any of these presets and add your
 <li>Dependencies ranges are bumped (e.g. <code>^1.0.0 -> ^1.1.0</code>).</li>
 <li>PRs are automatically assigned to <a href="https://github.com/orgs/gr4vy/teams/javascript-team">the JavaScript team</a> as reviewer.</li>
 <li>Special security PRs are created for vulnerabilities in root packages.</li>
-<li>Development dependencies are labelled with `patch` and automerged.</li>
+<li>Development dependencies are labelled with `patch` and auto-merged.</li>
 <li>Production dependencies are labelled with `minor`.</li>
 <li>Resolutions and major dependency updates are disabled.</li>
 <li><code>eslint</code> updates are grouped.</li>
@@ -62,7 +62,7 @@ In the project's `renovate.json` file, extends any of these presets and add your
 <li>Updates wait 7 days after release; vulnerability fixes skip every schedule and are labelled <code>vulnerability</code>.</li>
 <li><code>chore(deps): ...</code> is used for PR titles and commit messages.</li>
 <li>Stale PRs are rebased, GitHub Actions are pinned to commit SHAs, and unmaintained dependencies are flagged.</li>
-<li>pre-commit hooks (<code>.pre-commit-config.yaml</code>) are updated; Renovate's pre-commit manager is disabled by default.</li>
+<li>pre-commit hooks (<code>.pre-commit-config.yaml</code>) are updated; Renovate's pre-commit manager is disabled by default. Minor/patch updates are grouped into one PR and auto-merged.</li>
 <li>Ranges are bumped (e.g. <code>^1.0.0 -> ^1.1.0</code>).</li>
 <li>PRs are labelled <code>dependencies</code> plus <code>major</code>, <code>minor</code> or <code>patch</code>.</li>
 <li>Commits are created through the GitHub API, so they are signed (verified).</li>
@@ -73,8 +73,8 @@ In the project's `renovate.json` file, extends any of these presets and add your
 
 <ul>
 <li><code>docker.jsonc</code>: Docker Compose and Dockerfile updates need Dependency Dashboard approval.</li>
-<li><code>github-actions.jsonc</code>: updates wait 14 days after release; patch updates are automerged.</li>
-<li><code>python.jsonc</code>: Python language, dev (PEP 735 <code>[dependency-groups].dev</code> and Poetry <code>[tool.poetry.group.dev.dependencies]</code>) and OpenTelemetry updates are grouped; patch updates, minor updates of 1.x+ packages and dev minor/patch updates are automerged; major updates are not; Python language updates need Dependency Dashboard approval.</li>
+<li><code>github-actions.jsonc</code>: updates wait 14 days after release; patch updates are auto-merged.</li>
+<li><code>python.jsonc</code>: Python language, dev (PEP 735 <code>[dependency-groups].dev</code> and Poetry <code>[tool.poetry.group.dev.dependencies]</code>) and OpenTelemetry updates are grouped; patch updates, minor updates of 1.x+ packages and dev minor/patch updates are auto-merged; major updates are not; Python language updates need Dependency Dashboard approval.</li>
 </ul>
 
 <p>Preset files use the <code>.jsonc</code> extension, so it must be included in the path. Keep <code>presets/base.jsonc</code> first, and add <code>reviewers</code> and any repository-specific <code>packageRules</code> (these are applied after the presets', so they can override them):</p>

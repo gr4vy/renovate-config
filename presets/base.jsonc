@@ -54,9 +54,17 @@
       "addLabels": ["patch"]
     },
 
+    // Groups
+    {
+      "description": "Group pre-commit minor/patch updates",
+      "matchManagers": ["pre-commit"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "pre-commit"
+    },
+
     // Automerge
     {
-      "description": "Enable automerge for pre-commit hook minor/patch updates",
+      "description": "Enable automerge for pre-commit minor/patch updates",
       "matchManagers": ["pre-commit"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
