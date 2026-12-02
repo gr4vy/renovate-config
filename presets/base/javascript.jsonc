@@ -1,0 +1,102 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
+  "packageRules": [
+    // Groups
+    {
+      "description": "Group JavaScript dev minor/patch updates",
+      "matchCategories": ["js"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "JavaScript dev dependencies"
+    },
+    {
+      // Must come after the dev group, so @types/node lands here
+      "description": "Group Node.js language updates",
+      "matchPackageNames": [
+        "@types/node", // Typings follow the Node.js version
+        "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
+      ],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "Group JavaScript OpenTelemetry updates",
+      "matchCategories": ["js"],
+      "matchPackageNames": ["@opentelemetry/**"],
+      "groupName": "JavaScript OpenTelemetry"
+    },
+
+    // Automerge
+    {
+      "description": "Disable automerge for JavaScript major updates",
+      "matchCategories": ["js"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Enable automerge for JavaScript minor stable updates",
+      "matchCategories": ["js"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "!/^v?0/", // Excludes 0.x packages, where a minor bump can be breaking
+      "automerge": true
+    },
+    {
+      "description": "Enable automerge for JavaScript patch updates",
+      "matchCategories": ["js"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "description": "Enable automerge for JavaScript dev minor/patch updates",
+      "matchCategories": ["js"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Disable automerge for Node.js language minor/patch updates",
+      "matchPackageNames": [
+        "@types/node", // Typings follow the Node.js version
+        "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": false
+    },
+    {
+      "description": "Disable automerge for JavaScript resolutions/overrides updates",
+      "matchCategories": ["js"],
+      "matchDepTypes": [
+        "overrides", // npm
+        "pnpm-workspace.overrides", // pnpm (pnpm-workspace.yaml)
+        "pnpm.overrides", // pnpm (package.json)
+        "resolutions" // Yarn
+      ],
+      "automerge": false
+    },
+
+    // Manually-requested (never auto-merged)
+    {
+      "description": "Require Dependency Dashboard approval for Node.js language major updates",
+      "matchPackageNames": [
+        "@types/node", // Typings follow the Node.js version
+        "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
+      ],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+
+    // Miscellaneous
+    {
+      "description": "Widen peer dependencies ranges instead of bumping them",
+      "matchCategories": ["js"],
+      "matchDepTypes": ["peerDependencies"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "description": "Run post-update tasks after JavaScript module updates",
+      "matchCategories": ["js"],
+      "postUpdateOptions": ["npmDedupe", "pnpmDedupe", "yarnDedupeHighest"]
+    }
+  ]
+}
