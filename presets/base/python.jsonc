@@ -22,8 +22,9 @@
     {
       "description": "Group Python dev (Poetry) minor/patch updates",
       "matchManagers": ["poetry"],
-      // [tool.poetry.group.dev.dependencies]
-      "matchDepTypes": ["dev"],
+      "matchDepTypes": [
+        "dev" // [tool.poetry.group.dev.dependencies]
+      ],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "Python dev dependencies"
     },
@@ -65,8 +66,9 @@
     {
       "description": "Enable automerge for Python dev (Poetry) minor/patch updates",
       "matchManagers": ["poetry"],
-      // [tool.poetry.group.dev.dependencies]
-      "matchDepTypes": ["dev"],
+      "matchDepTypes": [
+        "dev" // [tool.poetry.group.dev.dependencies]
+      ],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },
