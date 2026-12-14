@@ -68,6 +68,14 @@
       "matchManagers": ["pre-commit"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+
+    // Manually-requested (never auto-merged)
+    {
+      "description": "Require Dependency Dashboard approval for Terraform updates",
+      "matchManagers": ["terraform"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
     }
   ]
 }
