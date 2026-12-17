@@ -40,6 +40,7 @@ In the project's `renovate.json` file, extends any of these presets and add your
 <li>Production dependencies are labelled with `minor`.</li>
 <li>Resolutions and major dependency updates are disabled.</li>
 <li><code>eslint</code> updates are grouped.</li>
+<li>Node.js updates are grouped. Node.js and pnpm majors are allowed up to one cap each (Node.js 24, pnpm 12) and are not auto-merged: raising a cap opens the upgrade PR in every repository using this preset.</li>
 </ul>
 
 ```json

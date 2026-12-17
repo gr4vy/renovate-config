@@ -36,6 +36,28 @@
     {
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Group Node.js version updates (engines, .nvmrc, .node-version, Dockerfile, actions/setup-node)",
+      "matchPackageNames": ["node", "actions/node-versions"],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "Allow Node.js and pnpm majors up to the caps below; raise a cap to open the upgrade PR in every repository using this preset",
+      "matchPackageNames": ["node", "actions/node-versions", "@types/node", "pnpm"],
+      "matchUpdateTypes": ["major"],
+      "enabled": true,
+      "automerge": false
+    },
+    {
+      "description": "Cap Node.js at 24 (only raise it to an LTS major); a regex because Docker tags such as 22.23.5-alpine don't support ranges",
+      "matchPackageNames": ["node", "actions/node-versions", "@types/node"],
+      "allowedVersions": "/^v?([0-9]|1[0-9]|2[0-4])([.-]|$)/"
+    },
+    {
+      "description": "Cap pnpm at 12",
+      "matchPackageNames": ["pnpm"],
+      "allowedVersions": "<13"
     }
   ]
 }
