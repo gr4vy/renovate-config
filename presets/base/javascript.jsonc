@@ -15,6 +15,7 @@
       "description": "Group Node.js language updates",
       "matchPackageNames": [
         "@types/node", // Typings follow the Node.js version
+        "actions/node-versions", // actions/setup-node node-version input
         "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
       ],
       "groupName": "Node.js"
@@ -57,6 +58,7 @@
       "description": "Disable automerge for Node.js language minor/patch updates",
       "matchPackageNames": [
         "@types/node", // Typings follow the Node.js version
+        "actions/node-versions", // actions/setup-node node-version input
         "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
       ],
       "matchUpdateTypes": ["minor", "patch"],
@@ -85,6 +87,7 @@
       "description": "Require Dependency Dashboard approval for Node.js language major updates",
       "matchPackageNames": [
         "@types/node", // Typings follow the Node.js version
+        "actions/node-versions", // actions/setup-node node-version input
         "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
       ],
       "matchUpdateTypes": ["major"],
