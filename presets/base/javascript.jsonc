@@ -82,17 +82,36 @@
       "automerge": false
     },
 
-    // Manually-requested (never auto-merged)
     {
-      "description": "Require Dependency Dashboard approval for Node.js language major updates",
+      "description": "Disable automerge for Node.js language major updates",
       "matchPackageNames": [
         "@types/node", // Typings follow the Node.js version
         "actions/node-versions", // actions/setup-node node-version input
         "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
       ],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "dependencyDashboardApproval": true
+      "automerge": false
+    },
+
+    // Toolchain versions: one org-wide cap per tool. Raise a cap here to open
+    // the upgrade PR in every repository that extends this preset.
+    {
+      "description": "Cap Node.js at the adopted LTS major (24)",
+      "matchPackageNames": [
+        "@types/node", // Typings follow the Node.js version
+        "actions/node-versions", // actions/setup-node node-version input
+        "node" // package.json engines, .nvmrc, .node-version, Dockerfile, etc
+      ],
+      // Majors 0-24. A regex, because Docker tags (e.g. 22.23.5-alpine) don't support ranges
+      "allowedVersions": "/^v?([0-9]|1[0-9]|2[0-4])([.-]|$)/",
+      // The cap is the approval: overrides docker.jsonc, so the Dockerfile
+      // image moves in the same Node.js PR (keep this preset after docker.jsonc)
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Cap pnpm at the adopted major (12)",
+      "matchPackageNames": ["pnpm"], // package.json packageManager
+      "allowedVersions": "<13"
     },
 
     // Miscellaneous
