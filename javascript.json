@@ -55,9 +55,10 @@
       "allowedVersions": "/^v?([0-9]|1[0-9]|2[0-4])([.-]|$)/"
     },
     {
-      "description": "Cap pnpm at 12",
+      "description": "Follow the latest stable pnpm major once it has settled: majors wait 60 days, minor/patch updates follow the usual wait",
       "matchPackageNames": ["pnpm"],
-      "allowedVersions": "<13"
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "60 days"
     }
   ]
 }
