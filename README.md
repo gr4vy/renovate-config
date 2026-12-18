@@ -16,6 +16,7 @@ In the project's `renovate.json` file, extends any of these presets and add your
 <ul>
 <li>PRs are scheduled to be created every Monday before 3am (UTC), four at the time.</li>
 <li>Stale PRs are automatically rebased.</li>
+<li>The Docker <code>python</code> image stays below 3.15, because the dependencies have no 3.15 wheels yet.</li>
 <li><code>chore({depType})</code> (e.g. <code>chore(dev-deps)</code>) is used for PR titles and commit messages.</li>
 </ul>
 
