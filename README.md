@@ -72,6 +72,7 @@ In the project's `renovate.json` file, extends any of these presets and add your
 <p>Add-ons in <code>presets/base/</code>:</p>
 
 <ul>
+<li><code>cloud-build.jsonc</code>: Cloud Build (<code>cloudbuild.yaml</code> step images) patch updates are auto-merged.</li>
 <li><code>docker.jsonc</code>: Docker Compose and Dockerfile updates need Dependency Dashboard approval.</li>
 <li><code>github-actions.jsonc</code>: updates wait 14 days after release; patch updates are auto-merged.</li>
 <li><code>javascript.jsonc</code>: dev (<code>devDependencies</code>) minor/patch, Node.js language (including <code>@types/node</code>) and OpenTelemetry updates are grouped; patch updates, minor updates of 1.x+ packages and dev minor/patch updates are auto-merged; major updates, resolutions/overrides updates and <code>peerDependencies</code> updates are not; Node.js language minor/patch updates are not auto-merged and major updates need Dependency Dashboard approval; <code>peerDependencies</code> ranges are widened instead of bumped; lock files are deduplicated after updates.</li>
