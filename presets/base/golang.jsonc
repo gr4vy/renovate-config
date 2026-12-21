@@ -10,6 +10,16 @@
       "enabled": true
     },
 
+    // Schedules
+    {
+      // Gives Docker images time to be updated first: if go.mod
+      // is updated alone, the older image can't build it
+      "description": "Wait 14 days before proposing go.mod Go language updates",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["go"],
+      "minimumReleaseAge": "14 days"
+    },
+
     // Groups
     {
       "description": "Group Go language updates",
@@ -65,7 +75,8 @@
         "golang" // Dockerfile, etc
       ],
       "matchUpdateTypes": ["minor", "patch"],
-      "automerge": false
+      "automerge": false,
+      "dependencyDashboardApproval": false // Overrides the Dockerfile rule in ./docker.jsonc
     },
 
     // Manually-requested (never auto-merged)
@@ -81,6 +92,15 @@
     },
 
     // Miscellaneous
+    {
+      // New Go versions aren't published for old Alpine versions,
+      // so Docker tags with a fixed Alpine version get stuck
+      "description": "Update Go and Alpine versions together in Docker image tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["golang"],
+      "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+-alpine\\d+\\.\\d+$/",
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
+    },
     {
       "description": "Run post-update tasks after Go module updates",
       "matchManagers": ["gomod"],
